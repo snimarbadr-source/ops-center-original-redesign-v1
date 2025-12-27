@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تحديث مركز العمليات للصحة</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="intro" class="intro">
+    <div class="intro-glow"></div>
+    <div class="intro-card">
+      <div class="intro-logos">
+        <img src="./assets/ems-badge.png" alt="EMS" />
+        <img src="./assets/respect-gold.png" alt="Respect" />
+      </div>
+      <div class="intro-title">تحديث مركز العمليات للصحة</div>
+      <div class="intro-sub">مستشفى ريسبكت</div>
+      <div class="intro-line"></div>
+      <div class="intro-hint">جاهز</div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="./assets/ems-badge.png" alt="EMS" />
+      <div class="titles">
+        <h1>تحديث مركز العمليات للصحة</h1>
+        <div class="subtitle">مستشفى ريسبكت</div>
+      </div>
+      <img class="logo" src="./assets/respect-gold.png" alt="Respect" />
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-title">البيانات الأساسية</div>
+      <div class="grid2">
+        <div class="field">
+          <label>المستلم — الاسم</label>
+          <input id="receiverName" type="text" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>المستلم — الكود</label>
+          <input id="receiverCode" type="text" placeholder="مثال: D1" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>النائب — الاسم</label>
+          <input id="deputyName" type="text" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>النائب — الكود</label>
+          <input id="deputyCode" type="text" placeholder="مثال: D2" autocomplete="off" />
+        </div>
+      </div>
+      <div class="hint">الملاحظات ثابتة: <b>تحديث</b></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">لصق/رفع الصورة (استخراج ذكي للقائمة)</div>
+        <div class="actions">
+          <button id="addRowBtn" class="btn primary" type="button">إضافة سطر</button>
+        </div>
+      </div>
+
+      <div class="import-grid">
+        <div class="import-col">
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="الصق الصورة هنا">
+            <div class="dz-big">اضغط هنا ثم الصق الصورة بـ CTRL + V</div>
+            <div class="dz-small">أو اسحب صورة هنا — سيتم الاستخراج تلقائيًا.</div>
+          </div>
+
+          <div class="row">
+            <label class="file-btn">
+              <input id="imageInput" type="file" accept="image/*" />
+              رفع/اختيار صورة
+            </label>
+            <div class="progress">
+              <div class="progress-bar" id="progressBar" style="width:0%"></div>
+            </div>
+            <div class="progress-txt" id="progressText">0%</div>
+          </div>
+
+          <div class="muted">
+            • النظام يحدد منطقة القائمة تلقائيًا ويقسمها سطر-سطر.<br/>
+            • يقرأ <b>الكود</b> أولًا ثم <b>الاسم</b> للسطر نفسه.<br/>
+            • يكتشف <b>خارج الخدمة</b> تلقائيًا من <b>النقطة الحمراء</b>.
+          </div>
+
+          <details class="details">
+            <summary>بديل سريع (نص)</summary>
+            <textarea id="textInput" class="textarea" rows="6" placeholder="الصق النص هنا... مثال:
+سياف الاعور | DA1
+عبدالله زمان | N4"></textarea>
+            <div class="row">
+              <button id="importTextBtn" class="btn" type="button">استيراد من النص</button>
+              <button id="clearTextBtn" class="btn ghost" type="button">مسح</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="import-col">
+          <div class="preview-title">معاينة (للاطمئنان)</div>
+          <div class="preview-wrap" id="previewWrap">
+  <canvas id="previewCanvas" class="preview"></canvas>
+  <canvas id="overlayCanvas" class="overlay"></canvas>
+</div>
+<div class="row" style="margin-top:10px">
+  <button id="toggleSelectBtn" class="btn" type="button">تحديد يدوي</button>
+  <button id="addSelectedBtn" class="btn ghost" type="button" style="display:none">إضافة المحدد</button>
+</div>
+          <div class="muted">تظهر هنا الصورة بعد القصّ والتحسين.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">القائمة</div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="w-code">الكود</th>
+              <th>الاسم</th>
+              <th class="w-loc">الموقع</th>
+              <th class="w-state">الحالة</th>
+              <th class="w-act">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="rowsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">النتيجة النهائية</div>
+        <div class="actions">
+          <button id="copyBtn" class="btn" type="button">نسخ النتيجة</button>
+        </div>
+      </div>
+      <textarea id="resultBox" class="textarea result" rows="16" readonly></textarea>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div id="modalTitle" class="modal-title">إضافة/تعديل</div>
+        <button id="modalClose" class="icon-btn" type="button">✕</button>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label>الاسم</label>
+          <input id="mName" type="text" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>الكود</label>
+          <input id="mCode" type="text" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>الموقع</label>
+          <select id="mLoc">
+            <option value="لوس">لوس</option>
+            <option value="ساندي">ساندي</option>
+            <option value="بوليتو">بوليتو</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>الحالة</label>
+          <select id="mState">
+            <option value="في الميدان">في الميدان</option>
+            <option value="مشغول">مشغول</option>
+            <option value="خارج الخدمة">خارج الخدمة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modalSave" class="btn primary" type="button">حفظ</button>
+        <button id="modalCancel" class="btn ghost" type="button">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
